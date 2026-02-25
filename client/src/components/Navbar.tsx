@@ -17,9 +17,9 @@ export function Navbar() {
 
   const navLinks = [
     { name: "About", to: "about" },
-    { name: "Expertise", to: "expertise" },
-    { name: "Experience", to: "experience" },
-    { name: "Brand", to: "brand", highlight: true },
+    { name: "Services", to: "services" },
+    { name: "Why Me", to: "why-me" },
+    { name: "Blog", to: "blog" },
     { name: "Contact", to: "contact" },
   ];
 
@@ -27,17 +27,17 @@ export function Navbar() {
     <nav
       className={cn(
         "fixed top-0 left-0 right-0 z-50 transition-all duration-300",
-        scrolled ? "bg-background/80 backdrop-blur-md shadow-sm py-4" : "bg-transparent py-6"
+        scrolled ? "bg-[hsl(var(--cream))] border-b border-border shadow-sm py-4" : "bg-transparent py-6"
       )}
     >
-      <div className="container mx-auto px-4 md:px-8 flex justify-between items-center">
+      <div className="container max-w-[1200px] mx-auto px-4 md:px-8 flex justify-between items-center">
         <Link
           to="hero"
           smooth={true}
           duration={500}
-          className="text-2xl font-bold font-display cursor-pointer tracking-tight"
+          className="text-2xl font-bold font-serif cursor-pointer tracking-tight text-gradient"
         >
-          Maimoona<span className="text-primary">.</span>
+          she shapes brands
         </Link>
 
         {/* Desktop Nav */}
@@ -49,22 +49,19 @@ export function Navbar() {
               smooth={true}
               duration={500}
               offset={-100}
-              className={cn(
-                "cursor-pointer text-sm font-medium transition-colors hover:text-primary",
-                link.highlight ? "text-accent font-bold" : "text-muted-foreground"
-              )}
+              className="cursor-pointer text-sm font-medium transition-colors hover:text-accent font-sans"
             >
               {link.name}
             </Link>
           ))}
-          <a
-            href="/resume.pdf" // Placeholder, assuming resume might be added later
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold hover:bg-primary/90 transition-all shadow-lg shadow-primary/20 hover:shadow-primary/30"
+          <Link
+            to="contact"
+            smooth={true}
+            duration={500}
+            className="px-6 py-2.5 rounded-full bg-black text-white text-sm font-semibold hover:opacity-90 transition-all font-sans"
           >
-            Resume
-          </a>
+            Work With Me
+          </Link>
         </div>
 
         {/* Mobile Nav Button */}
@@ -78,7 +75,7 @@ export function Navbar() {
 
       {/* Mobile Menu */}
       {isOpen && (
-        <div className="md:hidden absolute top-full left-0 right-0 bg-background border-b border-border p-4 shadow-lg animate-in slide-in-from-top-5">
+        <div className="md:hidden absolute top-full left-0 right-0 bg-[hsl(var(--cream))] border-b border-border p-4 shadow-lg animate-in slide-in-from-top-5">
           <div className="flex flex-col space-y-4">
             {navLinks.map((link) => (
               <Link
@@ -87,15 +84,21 @@ export function Navbar() {
                 smooth={true}
                 duration={500}
                 offset={-100}
-                className={cn(
-                  "block py-2 text-base font-medium",
-                  link.highlight ? "text-accent" : "text-foreground"
-                )}
+                className="block py-2 text-base font-medium font-sans"
                 onClick={() => setIsOpen(false)}
               >
                 {link.name}
               </Link>
             ))}
+            <Link
+              to="contact"
+              smooth={true}
+              duration={500}
+              className="w-full text-center px-6 py-2.5 rounded-full bg-black text-white text-sm font-semibold font-sans"
+              onClick={() => setIsOpen(false)}
+            >
+              Work With Me
+            </Link>
           </div>
         </div>
       )}

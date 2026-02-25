@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Outfit:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,57 +6,37 @@
 
 :root {
   --font-sans: 'DM Sans', sans-serif;
-  --font-display: 'Outfit', sans-serif;
+  --font-serif: 'Cormorant Garamond', serif;
 
-  /* Soft Professional Blue/Teal Palette */
-  --background: 210 20% 98%;
-  --foreground: 222 47% 11%;
-  
-  --primary: 185 64% 35%; /* Deep Teal */
-  --primary-foreground: 0 0% 100%;
-  
-  --secondary: 185 30% 90%; /* Light Teal tint */
-  --secondary-foreground: 185 64% 35%;
-  
-  --muted: 210 40% 96%;
-  --muted-foreground: 215 16% 47%;
-  
-  /* Warm accent for "She Shapes Brand" */
-  --accent: 25 95% 58%; /* Vibrant Orange/Coral */
-  --accent-foreground: 0 0% 100%;
-  
-  --destructive: 0 84% 60%;
-  --destructive-foreground: 0 0% 100%;
+  --cream: 36 33% 97%; /* #FAF8F5 */
+  --white: 0 0% 100%;
+  --charcoal: 0 0% 7%; /* #111111 */
+  --yellow: 38 92% 55%; /* #F5A623 */
+  --pink: 327 82% 52%; /* #E91E8C */
+  --purple: 285 62% 58%; /* #B44FD6 */
+  --gray: 0 0% 42%; /* #6B6B6B */
+  --light-gray: 37 14% 91%; /* #F0EDE8 */
 
-  --border: 214 32% 91%;
-  --input: 214 32% 91%;
-  --ring: 185 64% 35%;
+  --background: var(--cream);
+  --foreground: var(--charcoal);
   
-  --radius: 0.75rem;
-}
-
-.dark {
-  --background: 222 47% 11%;
-  --foreground: 210 40% 98%;
+  --primary: var(--charcoal);
+  --primary-foreground: var(--white);
   
-  --primary: 185 64% 45%;
-  --primary-foreground: 222 47% 11%;
+  --secondary: var(--light-gray);
+  --secondary-foreground: var(--charcoal);
   
-  --secondary: 217 33% 17%;
-  --secondary-foreground: 210 40% 98%;
+  --muted: var(--light-gray);
+  --muted-foreground: var(--gray);
   
-  --muted: 217 33% 17%;
-  --muted-foreground: 215 20% 65%;
+  --accent: var(--pink);
+  --accent-foreground: var(--white);
   
-  --accent: 25 85% 65%;
-  --accent-foreground: 222 47% 11%;
+  --border: var(--light-gray);
+  --input: var(--white);
+  --ring: var(--pink);
   
-  --destructive: 0 62% 30%;
-  --destructive-foreground: 0 0% 100%;
-  
-  --border: 217 33% 17%;
-  --input: 217 33% 17%;
-  --ring: 185 64% 45%;
+  --radius: 0.5rem;
 }
 
 @layer base {
@@ -65,26 +45,43 @@
   }
   
   body {
-    @apply bg-background text-foreground antialiased selection:bg-primary/20;
+    @apply bg-background text-foreground antialiased;
     font-family: var(--font-sans);
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-display);
+    font-family: var(--font-serif);
     @apply font-bold tracking-tight;
   }
 }
 
 @layer utilities {
-  .text-balance {
-    text-wrap: balance;
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#F5A623] via-[#E91E8C] to-[#B44FD6];
   }
   
-  .glass {
-    @apply bg-white/70 backdrop-blur-lg border border-white/20 shadow-xl;
+  .bg-gradient-brand {
+    @apply bg-gradient-to-r from-[#F5A623] via-[#E91E8C] to-[#B44FD6];
   }
-  
-  .dark .glass {
-    @apply bg-black/70 backdrop-blur-lg border border-white/10 shadow-xl;
+
+  .marquee {
+    display: flex;
+    overflow: hidden;
+    user-select: none;
+    gap: 2rem;
+  }
+
+  .marquee-content {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: space-around;
+    min-width: 100%;
+    gap: 2rem;
+    animation: scroll 20s linear infinite;
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - 2rem)); }
   }
 }

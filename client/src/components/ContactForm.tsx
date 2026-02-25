@@ -13,39 +13,70 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import { Loader2, Send } from "lucide-react";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { Loader2 } from "lucide-react";
+import { useState } from "react";
 
 export function ContactForm() {
   const mutation = useCreateMessage();
+  const [submitted, setSubmitted] = useState(false);
+  
   const form = useForm<InsertMessage>({
     resolver: zodResolver(insertMessageSchema),
     defaultValues: {
       name: "",
       email: "",
+      businessType: "",
+      serviceType: "Brand Strategy",
       message: "",
     },
   });
 
   function onSubmit(data: InsertMessage) {
     mutation.mutate(data, {
-      onSuccess: () => form.reset(),
+      onSuccess: () => {
+        form.reset();
+        setSubmitted(true);
+      },
     });
+  }
+
+  if (submitted) {
+    return (
+      <div className="text-center py-12">
+        <h4 className="text-2xl font-serif font-bold mb-4">Thanks!</h4>
+        <p className="text-gray-600 font-sans">I'll be in touch within 48 hours. 🙌</p>
+        <Button 
+          variant="link" 
+          onClick={() => setSubmitted(false)}
+          className="mt-4 text-pink-600"
+        >
+          Send another message
+        </Button>
+      </div>
+    );
   }
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
           <FormField
             control={form.control}
             name="name"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Name</FormLabel>
+                <FormLabel className="font-sans text-xs uppercase tracking-widest text-gray-500">Full Name</FormLabel>
                 <FormControl>
                   <Input 
                     placeholder="Your name" 
-                    className="h-12 rounded-xl bg-background border-2 border-border/50 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all"
+                    className="border-0 border-b-2 border-gray-200 rounded-none focus:border-pink-500 bg-transparent px-0 font-sans"
                     {...field} 
                   />
                 </FormControl>
@@ -58,15 +89,60 @@ export function ContactForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
+                <FormLabel className="font-sans text-xs uppercase tracking-widest text-gray-500">Email Address</FormLabel>
                 <FormControl>
                   <Input 
                     placeholder="your@email.com" 
                     type="email"
-                    className="h-12 rounded-xl bg-background border-2 border-border/50 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all"
+                    className="border-0 border-b-2 border-gray-200 rounded-none focus:border-pink-500 bg-transparent px-0 font-sans"
                     {...field} 
                   />
                 </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <FormField
+            control={form.control}
+            name="businessType"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="font-sans text-xs uppercase tracking-widest text-gray-500">Business Type</FormLabel>
+                <FormControl>
+                  <Input 
+                    placeholder="e.g. Ecommerce, Local Business, Startup" 
+                    className="border-0 border-b-2 border-gray-200 rounded-none focus:border-pink-500 bg-transparent px-0 font-sans"
+                    {...field} 
+                    value={field.value || ""}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="serviceType"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel className="font-sans text-xs uppercase tracking-widest text-gray-500">What do you need help with?</FormLabel>
+                <Select onValueChange={field.onChange} defaultValue={field.value || ""}>
+                  <FormControl>
+                    <SelectTrigger className="border-0 border-b-2 border-gray-200 rounded-none focus:border-pink-500 bg-transparent px-0 font-sans">
+                      <SelectValue placeholder="Select a service" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="Brand Strategy">Brand Strategy</SelectItem>
+                    <SelectItem value="Content Strategy">Content Strategy</SelectItem>
+                    <SelectItem value="Paid Media">Paid Media</SelectItem>
+                    <SelectItem value="Shopify">Shopify</SelectItem>
+                    <SelectItem value="All of the Above">All of the Above</SelectItem>
+                  </SelectContent>
+                </Select>
                 <FormMessage />
               </FormItem>
             )}
@@ -78,11 +154,11 @@ export function ContactForm() {
           name="message"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Message</FormLabel>
+              <FormLabel className="font-sans text-xs uppercase tracking-widest text-gray-500">Message</FormLabel>
               <FormControl>
                 <Textarea 
-                  placeholder="How can I help you?" 
-                  className="min-h-[150px] resize-none rounded-xl bg-background border-2 border-border/50 focus:border-primary focus:ring-4 focus:ring-primary/10 transition-all"
+                  placeholder="Tell me more about your project..." 
+                  className="min-h-[100px] border-0 border-b-2 border-gray-200 rounded-none focus:border-pink-500 bg-transparent px-0 font-sans resize-none"
                   {...field} 
                 />
               </FormControl>
@@ -94,18 +170,12 @@ export function ContactForm() {
         <Button 
           type="submit" 
           disabled={mutation.isPending}
-          className="w-full h-12 rounded-xl text-lg font-semibold bg-primary hover:bg-primary/90 text-white shadow-lg shadow-primary/25 hover:shadow-xl hover:shadow-primary/30 transition-all duration-300"
+          className="w-full h-14 rounded-lg bg-gradient-brand text-white font-bold text-lg hover:opacity-90 transition-all font-sans"
         >
           {mutation.isPending ? (
-            <>
-              <Loader2 className="mr-2 h-5 w-5 animate-spin" />
-              Sending...
-            </>
+            <Loader2 className="h-6 w-6 animate-spin" />
           ) : (
-            <>
-              Send Message
-              <Send className="ml-2 h-5 w-5" />
-            </>
+            "Let's Work Together →"
           )}
         </Button>
       </form>

@@ -6,6 +6,8 @@ export const messages = pgTable("messages", {
   id: serial("id").primaryKey(),
   name: text("name").notNull(),
   email: text("email").notNull(),
+  businessType: text("business_type"),
+  serviceType: text("service_type"),
   message: text("message").notNull(),
   createdAt: timestamp("created_at").defaultNow(),
 });
