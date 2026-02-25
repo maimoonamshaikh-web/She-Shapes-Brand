@@ -1,6 +1,7 @@
 import { Navbar } from "@/components/Navbar";
 import { ContactForm } from "@/components/ContactForm";
 import { motion } from "framer-motion";
+import { ExternalLink, Instagram } from "lucide-react";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -91,6 +92,9 @@ export default function Home() {
               She shapes brands <span className="text-pink-600">that sell.</span>
             </motion.h2>
             <motion.div {...fadeInUp} className="space-y-6">
+              <div className="w-full md:w-[400px] h-[500px] rounded-xl bg-[#E8E4DE] border-2 border-dashed border-[#E91E8C] flex items-center justify-center shadow-lg mb-8 mx-auto lg:mx-0">
+                <span className="text-gray-500 font-sans italic">[ Maimoona's Photo ]</span>
+              </div>
               <p className="text-lg text-gray-600 font-sans leading-relaxed">
                 I'm Maimoona — an ecommerce strategist and paid media marketer who builds brands end to end. From shaping your brand identity and content strategy, to running Meta and Google Ads that actually convert. 
               </p>
@@ -227,6 +231,61 @@ export default function Home() {
         </div>
       </section>
 
+      {/* BRAND PASSION SECTION */}
+      <section id="brand" className="py-24 bg-foreground text-background relative overflow-hidden">
+        <div className="absolute top-0 right-0 w-96 h-96 bg-accent/20 rounded-full blur-[100px]" />
+        <div className="container max-w-[1200px] mx-auto px-4 relative z-10">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-12">
+            <div className="md:w-1/2 space-y-6">
+              <div className="inline-block px-4 py-1.5 rounded-full border border-accent text-accent text-sm font-medium tracking-wide">
+                MY PASSION PROJECT
+              </div>
+              <h2 className="text-4xl md:text-6xl font-display font-bold">
+                She Shapes <br/>
+                <span className="text-accent">Brand</span>
+              </h2>
+              <p className="text-lg text-gray-400 leading-relaxed font-sans">
+                Empowering brands through strategic storytelling and visual identity. 
+                Follow my journey as I explore the intersection of personal branding, 
+                marketing strategy, and digital growth.
+              </p>
+              <a 
+                href="https://instagram.com/she.shapes.brands" 
+                target="_blank" 
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-accent text-white font-bold hover:bg-accent/90 transition-all shadow-[0_0_30px_-5px_var(--accent)] hover:shadow-[0_0_40px_-5px_var(--accent)]"
+              >
+                <Instagram size={20} />
+                Follow on Instagram
+              </a>
+            </div>
+
+            <div className="md:w-1/2 flex justify-center">
+              <div className="relative w-72 h-[500px] bg-gray-900 rounded-[3rem] border-8 border-gray-800 shadow-2xl overflow-hidden">
+                <div className="absolute top-0 w-full h-full bg-gradient-to-b from-gray-800 to-black opacity-50" />
+                <div className="relative h-full flex flex-col items-center justify-center p-6 text-center">
+                  <div className="w-20 h-20 rounded-full bg-gradient-to-tr from-yellow-400 via-red-500 to-purple-500 p-[3px] mb-4">
+                    <div className="w-full h-full rounded-full bg-gray-900 flex items-center justify-center">
+                       <span className="text-2xl font-bold text-white">SSB</span>
+                    </div>
+                  </div>
+                  <div className="font-bold text-white text-xl mb-1 font-sans">she.shapes.brands</div>
+                  <div className="text-sm text-gray-400 mb-6 font-sans">Digital Creator</div>
+                  <div className="grid grid-cols-3 gap-2 w-full">
+                    {[1,2,3,4,5,6].map((i) => (
+                      <div key={i} className="aspect-square bg-gray-800 rounded-md animate-pulse" />
+                    ))}
+                  </div>
+                  <div className="mt-8 text-xs text-gray-500 font-sans">
+                    <ExternalLink size={16} className="inline mb-1" /> View Profile
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* CONTACT SECTION */}
       <section id="contact" className="py-24 bg-white">
         <div className="container max-w-[1200px] mx-auto px-4">
@@ -234,7 +293,7 @@ export default function Home() {
             <div>
               <h2 className="text-[52px] font-serif font-bold leading-tight mb-8">Let's Shape Your Brand.</h2>
               <p className="text-lg text-gray-500 font-sans mb-8">Tell me about your business. I'll get back to you within 48 hours.</p>
-              <a href="https://instagram.com/sheshapesbrands" className="text-pink-600 font-bold font-sans text-lg">@sheshapesbrands</a>
+              <a href="https://instagram.com/she.shapes.brands" className="text-pink-600 font-bold font-sans text-lg">@she.shapes.brands</a>
             </div>
 
             <div className="bg-white">
@@ -251,7 +310,7 @@ export default function Home() {
           <h2 className="text-2xl font-serif font-bold text-gradient mb-8">she shapes brands</h2>
           <div className="text-gray-500 font-sans space-y-2">
             <p>© 2026 she shapes brands · Maimoona Malik Shaikh</p>
-            <a href="https://instagram.com/sheshapesbrands" className="text-pink-600 hover:underline">@sheshapesbrands</a>
+            <a href="https://instagram.com/she.shapes.brands" className="text-pink-600 hover:underline">@she.shapes.brands</a>
           </div>
         </div>
       </footer>

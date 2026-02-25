@@ -35,9 +35,12 @@ export function Navbar() {
           to="hero"
           smooth={true}
           duration={500}
-          className="text-2xl font-bold font-serif cursor-pointer tracking-tight text-gradient"
+          className="flex items-center gap-3 cursor-pointer group"
         >
-          she shapes brands
+          <div className="w-10 h-10 rounded-full bg-[#E8E4DE] border-2 border-dashed border-[#E91E8C] flex-shrink-0" />
+          <span className="text-2xl font-bold font-serif tracking-tight text-gradient">
+            she shapes brands
+          </span>
         </Link>
 
         {/* Desktop Nav */}
