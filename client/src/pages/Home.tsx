@@ -2,6 +2,7 @@ import { Navbar } from "@/components/Navbar";
 import { ContactForm } from "@/components/ContactForm";
 import { motion } from "framer-motion";
 import { ExternalLink, Instagram } from "lucide-react";
+import { Link } from "wouter";
 
 const fadeInUp = {
   initial: { opacity: 0, y: 30 },
@@ -214,19 +215,19 @@ export default function Home() {
               <span className="inline-block px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-bold font-sans mb-6">BRANDING</span>
               <h3 className="text-2xl font-serif font-bold mb-4">5 Ecommerce Branding Mistakes That Are Quietly Killing Your Sales</h3>
               <p className="text-gray-500 font-sans mb-6">Most ecommerce brands are losing sales not because of their product — but because of these 5 branding mistakes.</p>
-              <button className="text-pink-600 font-bold font-sans hover:gap-2 transition-all inline-flex items-center">Read More →</button>
+              <Link href="/blog"><a className="text-pink-600 font-bold font-sans hover:gap-2 transition-all inline-flex items-center cursor-pointer">Read More →</a></Link>
             </motion.div>
 
             <motion.div {...fadeInUp} className="bg-white p-8 rounded-[12px] shadow-sm hover:shadow-md transition-all">
               <span className="inline-block px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-xs font-bold font-sans mb-6">PAID MEDIA</span>
               <h3 className="text-2xl font-serif font-bold mb-4">The #1 Reason Your Ads Aren't Converting (And It's Not Your Budget)</h3>
               <p className="text-gray-500 font-sans mb-6">You're not losing money because of your budget. You're losing it because your brand isn't ad-ready yet.</p>
-              <button className="text-pink-600 font-bold font-sans hover:gap-2 transition-all inline-flex items-center">Read More →</button>
+              <Link href="/blog"><a className="text-pink-600 font-bold font-sans hover:gap-2 transition-all inline-flex items-center cursor-pointer">Read More →</a></Link>
             </motion.div>
           </div>
 
           <div className="mt-12 text-center">
-            <button className="text-pink-600 font-bold font-sans hover:underline">View All Posts →</button>
+            <Link href="/blog"><a className="text-pink-600 font-bold font-sans hover:underline cursor-pointer">View All Posts →</a></Link>
           </div>
         </div>
       </section>
