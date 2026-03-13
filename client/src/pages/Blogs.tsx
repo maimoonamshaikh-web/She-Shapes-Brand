@@ -80,7 +80,8 @@ const blogs = [
     categoryClass: "bg-yellow-100 text-yellow-800",
     excerpt: "Most ecommerce brands are losing sales not because of their product — but because of these 5 branding mistakes.",
     readTime: "6 min",
-    content: blog1Content
+    content: blog1Content,
+    externalLink: null
   },
   {
     id: 2,
@@ -89,7 +90,18 @@ const blogs = [
     categoryClass: "bg-purple-100 text-purple-800",
     excerpt: "You're not losing money because of your budget. You're losing it because your brand isn't ad-ready yet.",
     readTime: "5 min",
-    content: blog2Content
+    content: blog2Content,
+    externalLink: null
+  },
+  {
+    id: 3,
+    title: "5 Branding Mistakes That Are Quietly Killing Your Credibility",
+    category: "BRAND STRATEGY",
+    categoryClass: "bg-rose-100 text-rose-800",
+    excerpt: "You don't need a bigger budget to look more professional — you need to stop making these five branding mistakes. A practical guide for women-led businesses.",
+    readTime: "7 min",
+    content: null,
+    externalLink: "/blog-branding-mistakes.html"
   }
 ];
 
@@ -124,6 +136,16 @@ export default function Blogs() {
                 <h2 className="text-2xl md:text-3xl font-serif font-bold mb-4 leading-tight">{blog.title}</h2>
                 <p className="text-gray-500 font-sans mb-8 flex-grow">{blog.excerpt}</p>
                 
+                {blog.externalLink ? (
+                  <a
+                    href={blog.externalLink}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-pink-600 font-bold font-sans hover:gap-2 transition-all inline-flex items-center self-start"
+                  >
+                    Read Full Post →
+                  </a>
+                ) : (
                 <Dialog>
                   <DialogTrigger asChild>
                     <button className="text-pink-600 font-bold font-sans hover:gap-2 transition-all inline-flex items-center self-start">
@@ -149,6 +171,7 @@ export default function Blogs() {
                     </div>
                   </DialogContent>
                 </Dialog>
+                )}
               </motion.div>
             ))}
           </div>

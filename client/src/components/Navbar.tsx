@@ -25,23 +25,24 @@ export function Navbar() {
     { name: "Contact", to: "contact" },
   ];
 
-  const NavItem = ({ link, mobile = false }: { link: any, mobile?: boolean }) => {
-    const baseClass = mobile 
-      ? "block py-2 text-base font-medium font-sans" 
-      : "cursor-pointer text-sm font-medium transition-colors hover:text-accent font-sans";
+  const baseDesktop = "cursor-pointer text-sm font-medium transition-colors hover:text-accent font-sans";
+  const baseMobile = "block py-2 text-base font-medium font-sans";
+
+  const NavItem = ({ link, mobile = false }: { link: typeof navLinks[0], mobile?: boolean }) => {
+    const cls = mobile ? baseMobile : baseDesktop;
 
     if (link.isPage) {
       return (
-        <Link href={link.to}>
-          <a className={baseClass} onClick={() => mobile && setIsOpen(false)}>{link.name}</a>
+        <Link href={link.to} className={cls} onClick={() => mobile && setIsOpen(false)}>
+          {link.name}
         </Link>
       );
     }
 
     if (location !== "/") {
       return (
-        <Link href={"/#" + link.to}>
-          <a className={baseClass} onClick={() => mobile && setIsOpen(false)}>{link.name}</a>
+        <Link href={"/#" + link.to} className={cls} onClick={() => mobile && setIsOpen(false)}>
+          {link.name}
         </Link>
       );
     }
@@ -52,7 +53,7 @@ export function Navbar() {
         smooth={true}
         duration={500}
         offset={-100}
-        className={baseClass}
+        className={cls}
         onClick={() => mobile && setIsOpen(false)}
       >
         {link.name}
@@ -68,13 +69,11 @@ export function Navbar() {
       )}
     >
       <div className="container max-w-[1200px] mx-auto px-4 md:px-8 flex justify-between items-center">
-        <Link href="/">
-          <a className="flex items-center gap-3 cursor-pointer group">
-            <div className="w-10 h-10 rounded-full bg-[#E8E4DE] border-2 border-dashed border-[#E91E8C] flex-shrink-0" />
-            <span className="text-2xl font-bold font-serif tracking-tight text-gradient">
-              she shapes brands
-            </span>
-          </a>
+        <Link href="/" className="flex items-center gap-3 cursor-pointer group">
+          <div className="w-10 h-10 rounded-full bg-[#E8E4DE] border-2 border-dashed border-[#E91E8C] flex-shrink-0" />
+          <span className="text-2xl font-bold font-serif tracking-tight text-gradient">
+            she shapes brands
+          </span>
         </Link>
 
         {/* Desktop Nav */}

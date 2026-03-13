@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>5 Branding Mistakes That Are Quietly Killing Your Credibility | She Shapes Brands</title>
+<meta name="description" content="You don't need a bigger budget to look more professional — you need to stop making these five branding mistakes. A practical guide for women-led businesses.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #1a1118;
+    --ink-light: #5a4f58;
+    --blush: #f5e6e0;
+    --rose: #c97b6d;
+    --rose-deep: #a35647;
+    --sage: #7a8c78;
+    --cream: #faf8f5;
+    --white: #ffffff;
+    --border: #e8ddd9;
+    --accent: #d4956a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.75;
+  }
+
+  /* ── HEADER ─────────────────────────────── */
+  .site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--rose-deep);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+
+  .logo span {
+    color: var(--sage);
+  }
+
+  .header-tag {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    background: var(--blush);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── HERO ────────────────────────────────── */
+  .hero {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 4.5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(201,123,109,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .category-pill {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    border: 1px solid var(--rose);
+    border-radius: 20px;
+    padding: 5px 16px;
+    margin-bottom: 1.6rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    color: var(--ink);
+    max-width: 720px;
+    margin: 0 auto 1.4rem;
+  }
+
+  .hero-sub {
+    font-size: 1.08rem;
+    font-weight: 300;
+    color: var(--ink-light);
+    max-width: 560px;
+    margin: 0 auto 2rem;
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 0.82rem;
+    color: var(--ink-light);
+  }
+
+  .byline-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--accent) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem; font-weight: 500; color: white;
+    flex-shrink: 0;
+  }
+
+  .byline-dot { color: var(--border); }
+
+  /* ── PULL QUOTE HERO ─────────────────────── */
+  .opening-quote {
+    background: var(--blush);
+    border-left: 4px solid var(--rose);
+    margin: 3rem 0 2.5rem;
+    padding: 1.6rem 2rem;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .opening-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.18rem;
+    color: var(--rose-deep);
+    line-height: 1.6;
+  }
+
+  /* ── LAYOUT ──────────────────────────────── */
+  .content-wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+  }
+
+  /* ── TYPOGRAPHY ──────────────────────────── */
+  .intro {
+    font-size: 1.08rem;
+    color: var(--ink-light);
+    margin-bottom: 2.5rem;
+    font-weight: 300;
+  }
+
+  p { margin-bottom: 1.4rem; }
+
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem;
+    font-weight: 700;
+    color: var(--ink);
+    margin: 3rem 0 1rem;
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin: 2.2rem 0 0.6rem;
+  }
+
+  strong { font-weight: 500; }
+
+  a {
+    color: var(--rose-deep);
+    text-decoration-color: var(--border);
+    text-underline-offset: 3px;
+    transition: text-decoration-color 0.2s;
+  }
+  a:hover { text-decoration-color: var(--rose-deep); }
+
+  /* ── MISTAKE CARDS ───────────────────────── */
+  .mistake-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem 2rem 1.6rem;
+    margin: 2.2rem 0;
+    position: relative;
+    transition: box-shadow 0.25s;
+  }
+
+  .mistake-card:hover {
+    box-shadow: 0 4px 24px rgba(163, 86, 71, 0.08);
+  }
+
+  .mistake-number {
+    position: absolute;
+    top: -16px;
+    left: 1.8rem;
+    background: var(--rose);
+    color: white;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 14px;
+    border-radius: 20px;
+  }
+
+  .mistake-card h2 {
+    font-size: 1.35rem;
+    margin-top: 0.8rem;
+    margin-bottom: 0.8rem;
+  }
+
+  .mistake-card p { color: var(--ink); }
+
+  .fix-box {
+    background: #f0f7f0;
+    border-left: 3px solid var(--sage);
+    border-radius: 0 6px 6px 0;
+    padding: 1rem 1.25rem;
+    margin-top: 1.2rem;
+  }
+
+  .fix-box .fix-label {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 0.4rem;
+    display: block;
+  }
+
+  .fix-box p {
+    font-size: 0.95rem;
+    color: #3a4a38;
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  /* ── STAT CALLOUT ────────────────────────── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 1rem;
+    margin: 2.5rem 0;
+  }
+
+  .stat-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem 1.2rem;
+    text-align: center;
+  }
+
+  .stat-box .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--rose-deep);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-box .stat-label {
+    font-size: 0.82rem;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.4;
+  }
+
+  .stat-source {
+    font-size: 0.72rem;
+    color: var(--ink-light);
+    margin-top: 0.5rem;
+    text-align: center;
+    opacity: 0.75;
+  }
+
+  /* ── PULL QUOTE ──────────────────────────── */
+  .pull-quote {
+    margin: 3rem 0;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .pull-quote::before {
+    content: '\201C';
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    color: var(--blush);
+    position: absolute;
+    top: -0.5rem; left: 1.5rem;
+    line-height: 1;
+  }
+
+  .pull-quote p {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.35rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── CHECKLIST ───────────────────────────── */
+  .checklist {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.8rem 2rem;
+    margin: 2rem 0;
+  }
+
+  .checklist h3 {
+    margin-top: 0;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .checklist ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    color: var(--ink);
+  }
+
+  .checklist li::before {
+    content: '';
+    width: 18px; height: 18px;
+    min-width: 18px;
+    border: 1.5px solid var(--sage);
+    border-radius: 4px;
+    margin-top: 2px;
+    background: #f6faf5;
+    display: block;
+  }
+
+  /* ── CTA ─────────────────────────────────── */
+  .cta-block {
+    background: var(--rose-deep);
+    color: white;
+    border-radius: 16px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    margin: 3.5rem 0 0;
+  }
+
+  .cta-block h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    color: white;
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+  }
+
+  .cta-block p {
+    color: rgba(255,255,255,0.82);
+    font-size: 1rem;
+    margin-bottom: 1.8rem;
+    font-weight: 300;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: white;
+    color: var(--rose-deep);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.88rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.85rem 2.2rem;
+    border-radius: 40px;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+  .cta-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  /* ── FOOTER ──────────────────────────────── */
+  .article-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+    padding-top: 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+  }
+
+  .author-card-big {
+    width: 54px; height: 54px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose) 0%, var(--accent) 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; font-weight: 500; color: white;
+    flex-shrink: 0;
+  }
+
+  .author-bio { flex: 1; min-width: 200px; }
+  .author-bio strong { display: block; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .author-bio p { font-size: 0.85rem; color: var(--ink-light); margin: 0; }
+
+  /* ── RESPONSIVE ──────────────────────────── */
+  @media (max-width: 600px) {
+    .site-header { padding: 1rem; }
+    .hero { padding: 3rem 1.25rem 2.5rem; }
+    .content-wrap { padding: 2rem 1.25rem 4rem; }
+    .mistake-card { padding: 1.6rem 1.25rem 1.25rem; }
+    .cta-block { padding: 2.2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SITE HEADER -->
+<header class="site-header">
+  <a class="logo" href="#">She<span>.</span>Shapes<span>.</span>Brands</a>
+  <span class="header-tag">Branding &amp; Strategy</span>
+</header>
+
+<!-- ARTICLE HERO -->
+<div class="hero">
+  <span class="category-pill">Brand Strategy</span>
+  <h1>5 Branding Mistakes That Are Quietly Killing Your Credibility</h1>
+  <p class="hero-sub">You don't need a bigger budget to look more professional. You need to stop doing these five things.</p>
+  <div class="byline">
+    <div class="byline-avatar">SSB</div>
+    <span>She Shapes Brands</span>
+    <span class="byline-dot">·</span>
+    <span>7 min read</span>
+    <span class="byline-dot">·</span>
+    <span>Updated 2025</span>
+  </div>
+</div>
+
+<!-- ARTICLE BODY -->
+<div class="content-wrap">
+
+  <div class="opening-quote">
+    <p>"Your brand is what people say about you when you're not in the room." — Jeff Bezos. The question is: what are yours saying?</p>
+  </div>
+
+  <p class="intro">Whether you're a coach, a consultant, a creative, or a product-based business owner, your brand speaks before you ever say a word. And if it's sending mixed signals, it doesn't matter how good your work is — the right clients will scroll right past you.</p>
+
+  <p>I've worked with hundreds of women-led businesses at every stage of growth. And the same five mistakes come up again and again — not because these founders aren't talented, but because nobody told them the rules of the visual and verbal game their audience is already playing.</p>
+
+  <p>Here's the truth: <strong>fixing these mistakes costs almost nothing</strong>. But ignoring them can cost you clients, credibility, and years of slower growth.</p>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <span class="stat-num">7</span>
+      <span class="stat-label">seconds for a first impression to form</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">3×</span>
+      <span class="stat-label">more revenue for brands with consistent presentation</span>
+    </div>
+    <div class="stat-box">
+      <span class="stat-num">80%</span>
+      <span class="stat-label">of consumers say brand trust guides purchase decisions</span>
+    </div>
+  </div>
+  <p class="stat-source">Sources: <a href="https://www.lucidpress.com/pages/resources/report/the-impact-of-brand-consistency" target="_blank">Lucidpress Brand Consistency Report</a> · <a href="https://www.edelman.com/trust" target="_blank">Edelman Trust Barometer</a></p>
+
+  <!-- MISTAKE 1 -->
+  <div class="mistake-card">
+    <span class="mistake-number">Mistake 01</span>
+    <h2>Using a Different Font, Color, or Tone on Every Platform</h2>
+    <p>You've got a blush pink logo on your website, a bold purple Instagram grid, and a navy-and-gold email header. Each one looks fine on its own. Together? They're shouting to your audience: <em>I'm still figuring this out.</em></p>
+    <p>Inconsistency isn't just an aesthetic problem — it's a trust problem. According to <a href="https://www.lucidpress.com/pages/resources/report/the-impact-of-brand-consistency" target="_blank">Lucidpress</a>, brands that present consistently across platforms see revenue increases of up to 33%. That's not a design opinion. That's math.</p>
+    <div class="fix-box">
+      <span class="fix-label">The Fix</span>
+      <p>Create a one-page brand style guide — even a free Canva document will do. Lock in two fonts, three hex codes, and your go-to tone words. Then audit every platform once a month to make sure they match.</p>
+    </div>
+  </div>
+
+  <!-- MISTAKE 2 -->
+  <div class="mistake-card">
+    <span class="mistake-number">Mistake 02</span>
+    <h2>Writing "About" Copy That's Actually About You</h2>
+    <p>Your About page starts with "Hi! I'm [Name] and I've always loved helping people…" Your ideal client clicked that page for one reason: to find out if <em>you</em> can help <em>them</em>. They don't need your origin story before they need to feel seen.</p>
+    <p>This is one of the most counterintuitive rules in branding: your About page is still about your client. Your story matters — but it earns its place once you've made them feel understood first.</p>
+    <div class="fix-box">
+      <span class="fix-label">The Fix</span>
+      <p>Open your About page with a line that describes your client's world — their frustration, their goal, their moment of recognition. Then tell your story as the reason you're uniquely positioned to get them there.</p>
+    </div>
+  </div>
+
+  <div class="pull-quote">
+    <p>Your brand's job isn't to impress everyone. It's to make the right person feel like you read their mind.</p>
+  </div>
+
+  <!-- MISTAKE 3 -->
+  <div class="mistake-card">
+    <span class="mistake-number">Mistake 03</span>
+    <h2>Underpricing Yourself Because Your Brand Doesn't Support Higher Rates</h2>
+    <p>This one stings a little, but stay with me. If your brand looks like a hobby — mismatched fonts, a blurry profile photo, a Linktree as your homepage — the market will price you like one. It's not fair. But it's real.</p>
+    <p>Research from the <a href="https://www.nngroup.com/articles/first-impressions-human-automaticity/" target="_blank">Nielsen Norman Group</a> shows that users form credibility judgments about a website in under 50 milliseconds — largely based on visual design. Before they read a single word you've written, they've already decided whether to trust you.</p>
+    <div class="fix-box">
+      <span class="fix-label">The Fix</span>
+      <p>Before you raise your prices, audit your visual brand. Your fonts, photography, and color palette should feel like a premium experience already exists — because then your rates are just the confirmation.</p>
+    </div>
+  </div>
+
+  <!-- MISTAKE 4 -->
+  <div class="mistake-card">
+    <span class="mistake-number">Mistake 04</span>
+    <h2>Having No Clear Brand Voice — So You Sound Like Everyone Else</h2>
+    <p>Scroll through your caption bank. Could those posts have been written by any one of five competitors? If yes, your brand voice isn't a voice yet — it's just content.</p>
+    <p>Voice is the through-line that makes someone feel like they <em>know</em> you after three posts. It's the combination of your vocabulary, your rhythm, your willingness to take a position. It's <strong>youness</strong> — the thing that can't be templated or outsourced without losing something essential.</p>
+    <div class="fix-box">
+      <span class="fix-label">The Fix</span>
+      <p>Pick five words that describe your brand's personality (e.g. direct, warm, a little irreverent, data-informed, unapologetically feminine). Every caption, email, and bio gets filtered through those words. When something feels "off," go back to the list.</p>
+    </div>
+  </div>
+
+  <!-- MISTAKE 5 -->
+  <div class="mistake-card">
+    <span class="mistake-number">Mistake 05</span>
+    <h2>Waiting Until Your Brand Is "Ready" to Show Up</h2>
+    <p>There is no ready. There is only consistent and inconsistent, visible and invisible. I've watched brilliant women spend eight months refining their logo instead of talking to customers, building relationships, and learning what actually resonates.</p>
+    <p>Your brand is a living thing. It evolves when you give it room to — and stagnates when you hide it until it's perfect. The founders who build the most magnetic brands are the ones who shipped something good, then made it better in public.</p>
+    <div class="fix-box">
+      <span class="fix-label">The Fix</span>
+      <p>Publish something today with the brand you have. Take note of what lands. Let the audience co-author the next version of your brand with you — not instead of you, but alongside you.</p>
+    </div>
+  </div>
+
+  <h2>Before You Go: A Quick Brand Audit Checklist</h2>
+  <p>Run through this in the next 15 minutes. It's not about being perfect — it's about being intentional.</p>
+
+  <div class="checklist">
+    <h3>Brand Consistency Check</h3>
+    <ul>
+      <li>My website, Instagram, and email all use the same logo, fonts, and colors</li>
+      <li>My About page leads with my client's world, not just my credentials</li>
+      <li>My profile photos across platforms are consistent and current</li>
+      <li>My pricing feels supported by how my brand shows up visually</li>
+      <li>I can describe my brand voice in five words or fewer</li>
+      <li>I have at least one piece of content published in the last 30 days</li>
+      <li>My bio clearly states who I help and what they get</li>
+    </ul>
+  </div>
+
+  <p>The goal isn't to check every box today. The goal is to notice which boxes feel hardest — because that's usually where your biggest growth is hiding.</p>
+
+  <p>Building a brand that feels like <em>you</em> takes intention, not just inspiration. It takes the willingness to show up before you feel ready, to refine in public, and to trust that your specific voice is exactly what someone out there is waiting to find.</p>
+
+  <p>So start there. Not with a rebrand. With one decision, one post, one honest sentence about who you are and who you're here for.</p>
+
+  <p><strong>That's where brands begin.</strong></p>
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <h2>Ready to Shape a Brand That Sounds Like You?</h2>
+    <p>Explore more brand strategy guides, or reach out to start building something that actually reflects the business you're growing into.</p>
+    <a href="#" class="cta-btn">Explore Brand Resources</a>
+  </div>
+
+  <!-- AUTHOR FOOTER -->
+  <div class="article-footer">
+    <div class="author-card-big">SSB</div>
+    <div class="author-bio">
+      <strong>She Shapes Brands</strong>
+      <p>Brand strategy and content guidance for women-led businesses ready to grow with intention. Evergreen insights, honest opinions, practical tools.</p>
+    </div>
+  </div>
+
+</div><!-- end content-wrap -->
+
+</body>
+</html>
