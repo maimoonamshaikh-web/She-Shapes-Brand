@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Brand vs Business Brand: Which One Do You Actually Need? | She Shapes Brands</title>
+<meta name="description" content="Personal brand or business brand — most women entrepreneurs build one without realizing they need the other. Here's how to tell them apart and make them work together.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+  :root {
+    --ink: #1a1118;
+    --ink-light: #5a4f58;
+    --blush: #f5e6e0;
+    --rose: #c97b6d;
+    --rose-deep: #a35647;
+    --sage: #7a8c78;
+    --cream: #faf8f5;
+    --white: #ffffff;
+    --border: #e8ddd9;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 17px;
+    line-height: 1.78;
+  }
+
+  /* ── HEADER ── */
+  .site-header {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 1.2rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--rose-deep);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+  }
+
+  .logo span { color: var(--sage); }
+
+  .header-tag {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+    background: var(--blush);
+    padding: 4px 12px;
+    border-radius: 20px;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--ink);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 30% 50%, rgba(201,123,109,0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 70% 50%, rgba(122,140,120,0.1) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .category-pill {
+    display: inline-block;
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    border: 1px solid rgba(201,123,109,0.4);
+    border-radius: 20px;
+    padding: 5px 16px;
+    margin-bottom: 1.6rem;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    font-weight: 600;
+    line-height: 1.18;
+    color: var(--white);
+    max-width: 700px;
+    margin: 0 auto 1.2rem;
+    position: relative;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--rose);
+  }
+
+  .hero-sub {
+    font-size: 1rem;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    max-width: 520px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+
+  .byline {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    position: relative;
+  }
+
+  .byline-avatar {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose) 0%, #d4956a 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; font-weight: 500; color: white;
+  }
+
+  /* ── CONTENT ── */
+  .content-wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 3.5rem 2rem 5rem;
+  }
+
+  p { margin-bottom: 1.4rem; color: var(--ink); }
+
+  h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin: 3rem 0 1rem;
+    line-height: 1.25;
+  }
+
+  h3 {
+    font-size: 0.75rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin: 2.5rem 0 0.7rem;
+  }
+
+  strong { font-weight: 500; }
+  em { font-style: italic; }
+
+  a {
+    color: var(--rose-deep);
+    text-underline-offset: 3px;
+    text-decoration-color: var(--border);
+  }
+  a:hover { text-decoration-color: var(--rose-deep); }
+
+  /* ── OPENING QUOTE ── */
+  .opening-quote {
+    background: var(--blush);
+    border-left: 4px solid var(--rose);
+    border-radius: 0 10px 10px 0;
+    padding: 1.6rem 2rem;
+    margin: 0 0 2.5rem;
+  }
+
+  .opening-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--rose-deep);
+    line-height: 1.6;
+    margin: 0;
+  }
+
+  /* ── SECTION LABEL ── */
+  .section-label {
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    background: var(--ink);
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ── INFOGRAPHIC EMBED ── */
+  .infographic-embed {
+    margin: 2.5rem 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    box-shadow: 0 8px 40px rgba(26,17,24,0.08);
+  }
+
+  .infographic-embed iframe {
+    width: 100%;
+    border: none;
+    display: block;
+  }
+
+  /* ── VIDEO EMBED ── */
+  .video-section {
+    margin: 3rem 0;
+  }
+
+  .video-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .video-label .play-dot {
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    background: var(--rose);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.65rem;
+    color: white;
+    flex-shrink: 0;
+  }
+
+  .video-label span {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-light);
+  }
+
+  .video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--ink);
+    border: 1px solid var(--border);
+  }
+
+  .video-wrapper iframe {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    border: none;
+  }
+
+  /* Video placeholder (shown before YouTube link is added) */
+  .video-placeholder {
+    border-radius: 14px;
+    overflow: hidden;
+    background: var(--ink);
+    border: 1px solid var(--border);
+    padding: 4rem 2rem;
+    text-align: center;
+  }
+
+  .video-placeholder p {
+    color: rgba(255,255,255,0.35);
+    font-size: 0.85rem;
+    font-weight: 300;
+    margin: 0;
+  }
+
+  .video-placeholder .ph-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    opacity: 0.3;
+    display: block;
+  }
+
+  /* ── SHOW NOTES ── */
+  .show-notes {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.6rem 2rem;
+    margin: 1.5rem 0 2.5rem;
+  }
+
+  .show-notes h4 {
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 0.8rem;
+  }
+
+  .show-notes ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .show-notes li {
+    font-size: 0.88rem;
+    color: var(--ink-light);
+    padding-left: 1rem;
+    position: relative;
+  }
+
+  .show-notes li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--rose);
+    font-size: 0.8rem;
+  }
+
+  /* ── PULL QUOTE ── */
+  .pull-quote {
+    margin: 2.5rem 0;
+    padding: 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .pull-quote::before {
+    content: '\201C';
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 6rem;
+    color: var(--blush);
+    position: absolute;
+    top: -1rem; left: 1.5rem;
+    line-height: 1;
+  }
+
+  .pull-quote p {
+    font-family: 'Cormorant Garamond', serif;
+    font-style: italic;
+    font-size: 1.45rem;
+    line-height: 1.5;
+    color: var(--ink);
+    margin: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── STAT CALLOUT ── */
+  .stat-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin: 2rem 0;
+  }
+
+  .stat-box {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.4rem;
+    text-align: center;
+  }
+
+  .stat-box .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 600;
+    color: var(--rose-deep);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+
+  .stat-box .lbl {
+    font-size: 0.8rem;
+    font-weight: 300;
+    color: var(--ink-light);
+    line-height: 1.4;
+  }
+
+  .stat-source {
+    font-size: 0.72rem;
+    color: var(--ink-light);
+    text-align: center;
+    opacity: 0.7;
+    margin-top: 0.5rem;
+  }
+
+  /* ── DIVIDER ── */
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 3rem 0;
+  }
+
+  /* ── CTA ── */
+  .cta-block {
+    background: var(--ink);
+    color: white;
+    border-radius: 16px;
+    padding: 3rem 2.5rem;
+    text-align: center;
+    margin-top: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cta-block::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(201,123,109,0.18) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .cta-block h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    color: white;
+    margin-top: 0;
+    margin-bottom: 0.8rem;
+    position: relative;
+  }
+
+  .cta-block p {
+    color: rgba(255,255,255,0.6);
+    font-size: 0.95rem;
+    margin-bottom: 1.8rem;
+    font-weight: 300;
+    position: relative;
+  }
+
+  .cta-btn {
+    display: inline-block;
+    background: var(--rose);
+    color: white;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 0.9rem 2.4rem;
+    border-radius: 40px;
+    text-decoration: none;
+    position: relative;
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .cta-btn:hover { opacity: 0.88; transform: translateY(-2px); text-decoration-color: transparent; }
+
+  /* ── AUTHOR FOOTER ── */
+  .article-footer {
+    border-top: 1px solid var(--border);
+    margin-top: 3rem;
+    padding-top: 2rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+  }
+
+  .author-av {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--rose) 0%, #d4956a 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.9rem; font-weight: 500; color: white;
+    flex-shrink: 0;
+  }
+
+  .author-av-text { flex: 1; }
+  .author-av-text strong { display: block; font-size: 0.95rem; margin-bottom: 0.3rem; }
+  .author-av-text p { font-size: 0.83rem; color: var(--ink-light); margin: 0; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .site-header { padding: 1rem; }
+    .hero { padding: 3.5rem 1.25rem 3rem; }
+    .content-wrap { padding: 2.5rem 1.25rem 4rem; }
+    .cta-block { padding: 2.2rem 1.5rem; }
+    .pull-quote { padding: 1.5rem; }
+    .pull-quote::before { font-size: 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+  <a class="logo" href="/">She<span>.</span>Shapes<span>.</span>Brands</a>
+  <span class="header-tag">Brand Strategy</span>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <span class="category-pill">Brand Strategy</span>
+  <h1>Personal Brand <em>vs</em> Business Brand:<br>Which One Do You Actually Need?</h1>
+  <p class="hero-sub">Most women entrepreneurs build one without realizing they need the other. Here's how to tell them apart — and how to use both.</p>
+  <div class="byline">
+    <div class="byline-avatar">SSB</div>
+    <span>She Shapes Brands</span>
+    <span>·</span>
+    <span>6 min read</span>
+    <span>·</span>
+    <span>Updated 2025</span>
+  </div>
+</div>
+
+<!-- ARTICLE BODY -->
+<div class="content-wrap">
+
+  <div class="opening-quote">
+    <p>"People don't buy what you do — they buy why you do it." — Simon Sinek. But here's the follow-up question nobody asks: are they buying <em>you</em>, or your brand?</p>
+  </div>
+
+  <p>It's one of the most common questions I hear from women building businesses: <strong>Do I need a personal brand, a business brand, or both?</strong> And honestly, most people answer it backwards — they build whatever feels natural first, then wonder why something isn't clicking.</p>
+
+  <p>The confusion is understandable. The lines between the two have blurred significantly, especially with social media making founder-led brands the norm. But understanding the real difference — and knowing which one your business actually needs right now — can change how fast you grow, how much you charge, and how clearly your ideal clients find you.</p>
+
+  <p>Let's break it down.</p>
+
+  <!-- INFOGRAPHIC SECTION -->
+  <h3>The Visual Breakdown</h3>
+  <p>Before we go deeper, here's the side-by-side comparison that makes this click:</p>
+
+  <div class="infographic-embed">
+    <iframe src="infographic-personal-vs-business-brand.html" height="1280" scrolling="no" title="Personal Brand vs Business Brand Infographic — She Shapes Brands"></iframe>
+  </div>
+
+  <hr class="divider">
+
+  <!-- VIDEO SECTION -->
+  <div class="video-section">
+    <div class="video-label">
+      <div class="play-dot">▶</div>
+      <span>Watch: Personal Brand vs Business Brand Explained</span>
+    </div>
+
+    <!-- SWAP THIS PLACEHOLDER WITH YOUR YOUTUBE IFRAME WHEN READY -->
+    <!-- Replace the div below with:
+    <div class="video-wrapper">
+      <iframe src="https://www.youtube.com/embed/YOUR_VIDEO_ID" allowfullscreen></iframe>
+    </div>
+    -->
+    <div class="video-placeholder">
+      <span class="ph-icon">▶</span>
+      <p>Video coming soon — watch this space.</p>
+    </div>
+
+    <div class="show-notes">
+      <h4>Video Show Notes</h4>
+      <ul>
+        <li>The one-sentence difference between a personal and business brand</li>
+        <li>Why most women accidentally build the wrong one first</li>
+        <li>The "faces vs logos" test — which one does your audience actually follow?</li>
+        <li>How to layer both together as your business grows</li>
+        <li>Read the full breakdown: <a href="https://she-shapes-brand--maimoonamshaikh.replit.app/blog-personal-vs-business-brand.html">she-shapes-brand--maimoonamshaikh.replit.app</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <!-- BODY CONTENT -->
+  <h2>The Core Difference — in Plain English</h2>
+
+  <p>A <strong>personal brand</strong> is built around you — your expertise, your voice, your story. When someone follows your personal brand, they're following the person. The trust is in <em>you</em>. Think of coaches, consultants, educators, and creators. Their audience buys because of who they are.</p>
+
+  <p>A <strong>business brand</strong> is built to stand independently of any one founder. The trust lives in the company name, the logo, the reputation of what it delivers. Think of an agency, a product line, or a studio. The founder could step back tomorrow and the brand would still function.</p>
+
+  <p>Neither is better than the other. But they serve very different purposes — and confusing them is one of the most expensive branding mistakes a founder can make.</p>
+
+  <div class="stat-row">
+    <div class="stat-box">
+      <span class="num">92%</span>
+      <span class="lbl">of consumers trust individuals over companies when it comes to content</span>
+    </div>
+    <div class="stat-box">
+      <span class="num">3×</span>
+      <span class="lbl">more engagement on content shared by employees vs the brand itself</span>
+    </div>
+    <div class="stat-box">
+      <span class="num">77%</span>
+      <span class="lbl">of consumers are more likely to buy when the CEO has an active personal brand</span>
+    </div>
+  </div>
+  <p class="stat-source">Sources: <a href="https://www.nielsen.com/insights/2012/consumer-trust-in-online-social-and-mobile-advertising-grows/">Nielsen Global Trust in Advertising</a> · <a href="https://www.socialmediatoday.com/news/why-your-employees-are-your-best-brand-ambassadors/548825/">Social Media Today</a> · <a href="https://www.marketingprofs.com/charts/2020/43154/ceo-personal-branding-report">MarketingProfs</a></p>
+
+  <div class="pull-quote">
+    <p>A personal brand gets people in the door. A business brand keeps the lights on when you're not in the room.</p>
+  </div>
+
+  <h2>Which One Does Your Business Actually Need?</h2>
+
+  <p>Here's the honest answer: most women-led small businesses need <em>both</em> — but they need them in the right order and at the right scale.</p>
+
+  <p><strong>Start with a personal brand</strong> if you're early-stage, service-based, or if your clients are genuinely choosing you over your competitors because of <em>you</em>. Coaches, consultants, therapists, designers, strategists — your expertise is your product. Hiding behind a faceless logo slows you down. People connect with people first. Let them connect with you.</p>
+
+  <p><strong>Build toward a business brand</strong> when you're ready to scale beyond your personal capacity — when you want to hire a team, launch products that outlast you, or eventually create something you could sell. A strong business brand also protects you personally: if the company has a bad season, it doesn't have to mean <em>your</em> reputation takes the hit.</p>
+
+  <p>The smartest move? <strong>Let your personal brand open the door, and build your business brand behind it.</strong> Use your face, your story, and your voice to attract clients — then deliver a brand experience (the name, the visuals, the process, the team) that scales independently. This is exactly how the most visible women-led brands are built: founder-forward in marketing, brand-forward in operations.</p>
+
+  <h2>The Practical Test</h2>
+
+  <p>Ask yourself this: <strong>if you stepped away from your business for six months, would clients still come?</strong></p>
+
+  <p>If the answer is no — everything runs through you, your face, your DMs, your personality — you have a personal brand. That's not a bad thing. It's actually a powerful asset. But it means you'll want to start building business brand infrastructure around it before you need to scale.</p>
+
+  <p>If the answer is yes — you have systems, a team, a recognizable brand identity that operates without you — you've started building a business brand. The question then is whether your personal presence is amplifying it or getting lost behind it.</p>
+
+  <h2>They're Stronger Together</h2>
+
+  <p>The old thinking was that you had to choose. You were either "the face" or you had a "real company." But the most effective brands today do both: the founder shows up personally (building trust, driving connection, creating content) while the business brand delivers consistently (polished visuals, clear positioning, repeatable client experience).</p>
+
+  <p>Your personal brand is the handshake. Your business brand is the contract. You need both to build something that lasts.</p>
+
+  <hr class="divider">
+
+  <!-- CTA -->
+  <div class="cta-block">
+    <h2>Not Sure Where Your Brand Stands?</h2>
+    <p>Whether you're building a personal brand, a business brand, or figuring out how to layer both — she.shapes.brands is here to help you do it with intention.</p>
+    <a href="/#contact" class="cta-btn">Let's Talk Strategy</a>
+  </div>
+
+  <!-- AUTHOR FOOTER -->
+  <div class="article-footer">
+    <div class="author-av">SSB</div>
+    <div class="author-av-text">
+      <strong>She Shapes Brands</strong>
+      <p>Brand strategy and content guidance for women-led businesses ready to grow with intention. Evergreen insights, honest opinions, practical tools.</p>
+    </div>
+  </div>
+
+</div><!-- end content-wrap -->
+
+</body>
+</html>

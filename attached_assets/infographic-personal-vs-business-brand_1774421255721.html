@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Personal Brand vs Business Brand — She Shapes Brands</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: #faf8f5;
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.infographic {
+  width: 100%;
+  max-width: 900px;
+  background: #fff;
+  border: 1px solid #e8ddd9;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* ── TOP HEADER ── */
+.ig-header {
+  background: #1a1118;
+  padding: 2.8rem 3rem 2.4rem;
+  text-align: center;
+  position: relative;
+}
+
+.ig-header::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #c97b6d, #d4956a, #7a8c78);
+}
+
+.ig-eyebrow {
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #c97b6d;
+  margin-bottom: 0.8rem;
+}
+
+.ig-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.15;
+  margin-bottom: 0.8rem;
+}
+
+.ig-title em {
+  font-style: italic;
+  color: #c97b6d;
+}
+
+.ig-subtitle {
+  font-size: 0.88rem;
+  font-weight: 300;
+  color: rgba(255,255,255,0.55);
+  letter-spacing: 0.02em;
+}
+
+/* ── INTRO STRIP ── */
+.ig-intro {
+  background: #f5e6e0;
+  padding: 1.4rem 3rem;
+  text-align: center;
+  border-bottom: 1px solid #e8ddd9;
+}
+
+.ig-intro p {
+  font-size: 0.95rem;
+  color: #5a4f58;
+  font-weight: 300;
+  line-height: 1.6;
+  max-width: 620px;
+  margin: 0 auto;
+}
+
+.ig-intro strong { font-weight: 500; color: #a35647; }
+
+/* ── COLUMN LABELS ── */
+.col-labels {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  background: #fff;
+  border-bottom: 1px solid #e8ddd9;
+}
+
+.col-label {
+  padding: 1.4rem 2rem;
+  text-align: center;
+}
+
+.col-label.personal { background: #fdf6f4; border-right: 1px solid #e8ddd9; }
+.col-label.business { background: #f4f7f4; border-left: 1px solid #e8ddd9; }
+.col-label-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 0.7rem;
+  font-size: 1.2rem;
+}
+.personal .col-label-icon { background: #f5e6e0; }
+.business .col-label-icon { background: #e8f0e8; }
+
+.col-label h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  letter-spacing: 0.01em;
+}
+.personal h2 { color: #a35647; }
+.business h2 { color: #4a6b48; }
+
+.col-label p {
+  font-size: 0.78rem;
+  color: #888;
+  font-weight: 300;
+}
+
+.vs-badge {
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #ccc;
+  background: #fff;
+}
+
+/* ── COMPARISON ROWS ── */
+.comparison-section { border-bottom: 1px solid #f0ece9; }
+
+.section-tag {
+  background: #1a1118;
+  padding: 0.5rem 3rem;
+  font-size: 0.62rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+}
+
+.comp-row {
+  display: grid;
+  grid-template-columns: 1fr 60px 1fr;
+  min-height: 80px;
+  border-bottom: 1px solid #f5f2f0;
+}
+
+.comp-row:last-child { border-bottom: none; }
+
+.comp-cell {
+  padding: 1.2rem 2rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.comp-cell.p-cell { background: #fdf9f8; border-right: 1px solid #f0ece9; }
+.comp-cell.b-cell { background: #f8faf8; border-left: 1px solid #f0ece9; }
+
+.comp-cell .cell-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+}
+.p-cell .cell-label { color: #c97b6d; }
+.b-cell .cell-label { color: #7a8c78; }
+
+.comp-cell .cell-value {
+  font-size: 0.9rem;
+  color: #1a1118;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.comp-cell .cell-value strong {
+  font-weight: 500;
+}
+
+.comp-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #faf8f5;
+}
+
+.comp-divider span {
+  width: 1px;
+  height: 100%;
+  background: #e8ddd9;
+  display: block;
+}
+
+/* ── THE MIDDLE ROW LABEL ── */
+.row-label-center {
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #bbb;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  white-space: nowrap;
+}
+
+/* ── OVERLAP SECTION ── */
+.overlap-section {
+  background: #1a1118;
+  padding: 2rem 3rem;
+  text-align: center;
+}
+
+.overlap-section h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 1rem;
+  letter-spacing: 0.02em;
+}
+
+.overlap-section h3 span { color: #c97b6d; }
+
+.overlap-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.overlap-pill {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 10px;
+  padding: 1rem;
+  text-align: center;
+}
+
+.overlap-pill .pill-icon {
+  font-size: 1.3rem;
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.overlap-pill p {
+  font-size: 0.8rem;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.4;
+  font-weight: 300;
+}
+
+.overlap-pill strong {
+  display: block;
+  font-size: 0.82rem;
+  color: #fff;
+  font-weight: 500;
+  margin-bottom: 0.2rem;
+}
+
+/* ── VERDICT ── */
+.verdict {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-top: 1px solid #e8ddd9;
+}
+
+.verdict-card {
+  padding: 2rem;
+  text-align: center;
+}
+
+.verdict-card:first-child {
+  border-right: 1px solid #e8ddd9;
+  background: #fdf6f4;
+}
+
+.verdict-card:last-child { background: #f4f7f4; }
+
+.verdict-card .verdict-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 0.6rem;
+}
+
+.verdict-card:first-child .verdict-label { color: #c97b6d; }
+.verdict-card:last-child .verdict-label { color: #7a8c78; }
+
+.verdict-card h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1118;
+  margin-bottom: 0.6rem;
+  line-height: 1.3;
+}
+
+.verdict-card p {
+  font-size: 0.82rem;
+  color: #6b6068;
+  line-height: 1.55;
+  font-weight: 300;
+}
+
+/* ── FOOTER ── */
+.ig-footer {
+  background: #faf8f5;
+  border-top: 1px solid #e8ddd9;
+  padding: 1.2rem 3rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ig-footer .brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #a35647;
+}
+
+.ig-footer .url {
+  font-size: 0.72rem;
+  color: #aaa;
+  font-weight: 300;
+}
+
+/* ── RESPONSIVE ── */
+@media (max-width: 640px) {
+  .ig-header, .ig-intro, .section-tag { padding-left: 1.5rem; padding-right: 1.5rem; }
+  .comp-cell { padding: 1rem 1rem; }
+  .col-label { padding: 1.2rem 1rem; }
+  .overlap-section { padding: 1.5rem; }
+  .overlap-grid { grid-template-columns: 1fr; }
+  .verdict { grid-template-columns: 1fr; }
+  .verdict-card:first-child { border-right: none; border-bottom: 1px solid #e8ddd9; }
+  .ig-footer { padding: 1rem 1.5rem; }
+  .col-labels { grid-template-columns: 1fr 40px 1fr; }
+  .comp-row { grid-template-columns: 1fr 40px 1fr; }
+}
+</style>
+</head>
+<body>
+<div class="infographic">
+
+  <!-- HEADER -->
+  <div class="ig-header">
+    <p class="ig-eyebrow">She Shapes Brands — Brand Strategy</p>
+    <h1 class="ig-title">Personal Brand <em>vs</em><br>Business Brand</h1>
+    <p class="ig-subtitle">What's the difference — and do you actually need both?</p>
+  </div>
+
+  <!-- INTRO -->
+  <div class="ig-intro">
+    <p>Most women entrepreneurs build one without realizing they need the other. Here's how to tell them apart — and how to make them <strong>work together</strong>.</p>
+  </div>
+
+  <!-- COLUMN LABELS -->
+  <div class="col-labels">
+    <div class="col-label personal">
+      <div class="col-label-icon">👤</div>
+      <h2>Personal Brand</h2>
+      <p>You are the brand</p>
+    </div>
+    <div class="vs-badge">vs</div>
+    <div class="col-label business">
+      <div class="col-label-icon">🏢</div>
+      <h2>Business Brand</h2>
+      <p>The brand stands alone</p>
+    </div>
+  </div>
+
+  <!-- SECTION: DEFINITION -->
+  <div class="comparison-section">
+    <div class="section-tag">What it is</div>
+    <div class="comp-row">
+      <div class="comp-cell p-cell">
+        <span class="cell-label">Personal Brand</span>
+        <span class="cell-value">Your reputation, expertise, and personality — built around <strong>who you are</strong>. People follow <em>you</em> first, your offers second.</span>
+      </div>
+      <div class="comp-divider"><span></span></div>
+      <div class="comp-cell b-cell">
+        <span class="cell-label">Business Brand</span>
+        <span class="cell-value">A distinct identity for your company — built around <strong>what it delivers</strong>. Operates independently of any one person.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: TRUST -->
+  <div class="comparison-section">
+    <div class="section-tag">How trust is built</div>
+    <div class="comp-row">
+      <div class="comp-cell p-cell">
+        <span class="cell-label">Personal Brand</span>
+        <span class="cell-value">Through <strong>your story, face, and voice</strong>. Audiences connect with the human behind the work. Authenticity is the currency.</span>
+      </div>
+      <div class="comp-divider"><span></span></div>
+      <div class="comp-cell b-cell">
+        <span class="cell-label">Business Brand</span>
+        <span class="cell-value">Through <strong>consistency, results, and reputation</strong>. Trust is built in the brand name — not the founder's face.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: BEST FOR -->
+  <div class="comparison-section">
+    <div class="section-tag">Best for</div>
+    <div class="comp-row">
+      <div class="comp-cell p-cell">
+        <span class="cell-label">Personal Brand</span>
+        <span class="cell-value">Coaches, consultants, speakers, freelancers, creators — anyone whose <strong>expertise IS the product</strong>.</span>
+      </div>
+      <div class="comp-divider"><span></span></div>
+      <div class="comp-cell b-cell">
+        <span class="cell-label">Business Brand</span>
+        <span class="cell-value">Product-based businesses, agencies, studios — anything you want to <strong>scale, sell, or separate</strong> from your identity.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: SCALABILITY -->
+  <div class="comparison-section">
+    <div class="section-tag">Scalability</div>
+    <div class="comp-row">
+      <div class="comp-cell p-cell">
+        <span class="cell-label">Personal Brand</span>
+        <span class="cell-value">Tied to your capacity. Harder to hand off. But <strong>faster to build</strong> because people connect with people faster than logos.</span>
+      </div>
+      <div class="comp-divider"><span></span></div>
+      <div class="comp-cell b-cell">
+        <span class="cell-label">Business Brand</span>
+        <span class="cell-value"><strong>Built to scale</strong>. Easier to hire under, franchise, or eventually sell. Doesn't depend on your personal presence.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION: RISK -->
+  <div class="comparison-section">
+    <div class="section-tag">The risk</div>
+    <div class="comp-row">
+      <div class="comp-cell p-cell">
+        <span class="cell-label">Personal Brand</span>
+        <span class="cell-value">If <strong>you</strong> have a bad day publicly, the brand takes the hit. Hard to pivot without your audience noticing.</span>
+      </div>
+      <div class="comp-divider"><span></span></div>
+      <div class="comp-cell b-cell">
+        <span class="cell-label">Business Brand</span>
+        <span class="cell-value">Takes longer to build trust from zero. <strong>Harder to make it feel human</strong> without a face behind it.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- OVERLAP SECTION -->
+  <div class="overlap-section">
+    <h3>The smart move? Use <span>both</span> together.</h3>
+    <div class="overlap-grid">
+      <div class="overlap-pill">
+        <span class="pill-icon">🤝</span>
+        <strong>You open doors</strong>
+        <p>Your personal brand builds the relationship. Your business brand closes the sale.</p>
+      </div>
+      <div class="overlap-pill">
+        <span class="pill-icon">🌱</span>
+        <strong>Start personal, build toward business</strong>
+        <p>Most successful women-led brands begin with a personal brand — then build a business brand around it as they grow.</p>
+      </div>
+      <div class="overlap-pill">
+        <span class="pill-icon">🔗</span>
+        <strong>They reinforce each other</strong>
+        <p>When your personal values align with your business brand, both become stronger — not diluted.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VERDICT -->
+  <div class="verdict">
+    <div class="verdict-card">
+      <p class="verdict-label">Choose personal brand if…</p>
+      <h4>You are the reason clients choose you</h4>
+      <p>Your face, story, and expertise are what people are buying. Lean into it — that's not ego, that's strategy.</p>
+    </div>
+    <div class="verdict-card">
+      <p class="verdict-label">Choose business brand if…</p>
+      <h4>You want the brand to outlive the founder</h4>
+      <p>You're building something bigger than yourself — a team, a product line, a company that can grow without you in every room.</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="ig-footer">
+    <span class="brand">She Shapes Brands</span>
+    <span class="url">she-shapes-brand--maimoonamshaikh.replit.app</span>
+  </div>
+
+</div>
+</body>
+</html>

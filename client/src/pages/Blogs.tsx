@@ -102,6 +102,16 @@ const blogs = [
     readTime: "7 min",
     content: null,
     externalLink: "/blog-branding-mistakes.html"
+  },
+  {
+    id: 4,
+    title: "Personal Brand vs Business Brand: Which One Do You Actually Need?",
+    category: "BRAND STRATEGY",
+    categoryClass: "bg-rose-100 text-rose-800",
+    excerpt: "Most women entrepreneurs build one without realizing they need the other. Here's how to tell them apart — and how to make both work together.",
+    readTime: "6 min",
+    content: null,
+    externalLink: "/blog-personal-vs-business-brand.html"
   }
 ];
 
